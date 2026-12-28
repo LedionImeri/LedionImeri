@@ -1,0 +1,127 @@
+{
+  "takenAt": "2026-12-28",
+  "publicRepos": 15,
+  "followers": 2,
+  "repos": [
+    {
+      "name": "AAB",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-05T14:58:44Z",
+      "url": "https://github.com/LedionImeri/AAB"
+    },
+    {
+      "name": "humantouchgame",
+      "language": "C#",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-14T16:15:31Z",
+      "url": "https://github.com/LedionImeri/humantouchgame"
+    },
+    {
+      "name": "Lembo-Restaurant",
+      "language": null,
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2026-10-10T16:22:58Z",
+      "url": "https://github.com/LedionImeri/Lembo-Restaurant"
+    },
+    {
+      "name": "LemboEvents-Event-Management-Platform",
+      "language": "PHP",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-10-30T13:58:40Z",
+      "url": "https://github.com/LedionImeri/LemboEvents-Event-Management-Platform"
+    },
+    {
+      "name": "LemboFix-Modern-Service-Management-Platform",
+      "language": "PHP",
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2026-10-28T10:11:41Z",
+      "url": "https://github.com/LedionImeri/LemboFix-Modern-Service-Management-Platform"
+    },
+    {
+      "name": "LemboFlow-Modern-Business-Management-Invoicing-Platform-",
+      "language": "PHP",
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2026-10-26T16:50:00Z",
+      "url": "https://github.com/LedionImeri/LemboFlow-Modern-Business-Management-Invoicing-Platform-"
+    },
+    {
+      "name": "LemboLearn-Modern-Online-Learning-Platform-",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-10-31T10:45:52Z",
+      "url": "https://github.com/LedionImeri/LemboLearn-Modern-Online-Learning-Platform-"
+    },
+    {
+      "name": "LemboShop-Modern-E-Commerce-Platform",
+      "language": "PHP",
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2026-10-29T12:16:26Z",
+      "url": "https://github.com/LedionImeri/LemboShop-Modern-E-Commerce-Platform"
+    },
+    {
+      "name": "modern-portfolio-react",
+      "language": "JavaScript",
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2026-11-11T19:12:28Z",
+      "url": "https://github.com/LedionImeri/modern-portfolio-react"
+    },
+    {
+      "name": "PlanoraAI",
+      "language": "PHP",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-18T14:43:44Z",
+      "url": "https://github.com/LedionImeri/PlanoraAI"
+    },
+    {
+      "name": "PunaKosova-Modern-Job-Search-Recruitment-Platform-",
+      "language": "PHP",
+      "stars": 2,
+      "forks": 0,
+      "pushedAt": "2026-10-24T09:14:28Z",
+      "url": "https://github.com/LedionImeri/PunaKosova-Modern-Job-Search-Recruitment-Platform-"
+    },
+    {
+      "name": "space-quiz",
+      "language": "HTML",
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2026-10-27T15:26:52Z",
+      "url": "https://github.com/LedionImeri/space-quiz"
+    },
+    {
+      "name": "StockWiseAI-",
+      "language": "PHP",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-18T19:49:06Z",
+      "url": "https://github.com/LedionImeri/StockWiseAI-"
+    },
+    {
+      "name": "visitkosova",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-23T23:58:33Z",
+      "url": "https://github.com/LedionImeri/visitkosova"
+    },
+    {
+      "name": "WhatShouldIEat",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-02T16:24:54Z",
+      "url": "https://github.com/LedionImeri/WhatShouldIEat"
+    }
+  ]
+}

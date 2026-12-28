@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0c0d0f;
+  --color-coal: #131417;
+  --color-slate: #1c1e23;
+  --color-line: #2a2d34;
+  --color-fog: #9a9fa9;
+  --color-mist: #c8cbd2;
+  --color-paper: #f1f2f4;
+  --color-volt: #3560f5;
+  --color-volt-soft: #8ba4ff;
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --ease-glide: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color-scheme: dark;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background: var(--color-ink);
+    color: var(--color-mist);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-paper);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-volt);
+    color: white;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-volt-soft);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* One family does all the work. Width, not a second typeface, separates display from text. */
+@utility display {
+  font-stretch: 125%;
+  font-weight: 560;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+@utility display-sm {
+  font-stretch: 116%;
+  font-weight: 580;
+  letter-spacing: -0.018em;
+  line-height: 1.15;
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+@utility section {
+  padding-block: clamp(5.5rem, 11vw, 10rem);
+}
+
+/* Text link with a line that redraws on hover. */
+@utility textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-paper);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-block: 0.3rem;
+  transition:
+    background-size 0.45s var(--ease-glide),
+    color 0.2s;
+
+  &:hover {
+    color: var(--color-volt-soft);
+    background-size: 0 1px;
+    background-position: 100% 100%;
+  }
+}
+
+/* ── Scroll reveals ──────────────────────────────────────────────
+   Driven by CSS view timelines, so they cost no JavaScript and content
+   is simply visible in browsers that don't support them. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    .unveil {
+      animation: unveil linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+    .draw-down {
+      transform-origin: top;
+      animation: draw-down linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+}
+@keyframes unveil {
+  from {
+    clip-path: inset(14% 7% 0% 7% round 6px);
+  }
+  to {
+    clip-path: inset(0% 0% 0% 0% round 6px);
+  }
+}
+@keyframes draw-down {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* ── Look-underneath lens ───────────────────────────────────────── */
+@property --lens {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.lens {
+  --x: 50%;
+  --y: 50%;
+  --lens: 0px;
+  transition: --lens 0.5s var(--ease-glide);
+}
+.lens[data-hover="true"] {
+  --lens: clamp(80px, 11vw, 150px);
+}
+.lens[data-open="true"] {
+  --lens: 150%;
+  transition-duration: 0.9s;
+}
+.lens-under {
+  clip-path: circle(var(--lens) at var(--x) var(--y));
+}
+.lens-ring {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: calc(var(--lens) * 2);
+  height: calc(var(--lens) * 2);
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-volt-soft);
+  pointer-events: none;
+}
+.lens:not([data-hover="true"]) .lens-ring,
+.lens[data-open="true"] .lens-ring {
+  opacity: 0;
+}
+
+/* Fine ruled paper behind code and schema. */
+.ruled {
+  background-color: #0f1320;
+  background-image:
+    linear-gradient(rgb(139 164 255 / 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(139 164 255 / 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ── Code colours ───────────────────────────────────────────────── */
+.tok-comment { color: #7d869c; }
+.tok-string { color: #a9d6b8; }
+.tok-keyword { color: #8ba4ff; }
+.tok-variable { color: #e6e8ee; }
+.tok-number { color: #e8c48c; }
+.tok-call { color: #c3d0ff; }
+
+/* ── DISSONANCE title card ──────────────────────────────────────── */
+.slip {
+  position: relative;
+  display: block;
+}
+.slip::before,
+.slip::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+}
+.slip::before {
+  clip-path: inset(30% -0.2em 56% -0.2em);
+  transform: translateX(-0.07em);
+  background: #dcdcd6;
+}
+.slip::after {
+  clip-path: inset(62% -0.2em 27% -0.2em);
+  transform: translateX(0.08em);
+  background: #dcdcd6;
+  color: #a3221c;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .group:hover .slip::before { animation: slip 0.9s steps(4) infinite; }
+  .group:hover .slip::after { animation: slip 0.7s steps(3) infinite reverse; }
+}
+@keyframes slip {
+  0% { transform: translateX(-0.09em); }
+  30% { transform: translateX(0.05em); }
+  60% { transform: translateX(-0.16em); }
+  100% { transform: translateX(0.1em); }
+}
+
+dialog::backdrop {
+  background: rgb(6 7 9 / 0.88);
+  backdrop-filter: blur(10px);
+}
+dialog[open] {
+  animation: dialog-in 0.35s var(--ease-glide);
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

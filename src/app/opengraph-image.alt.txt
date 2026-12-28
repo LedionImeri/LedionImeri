@@ -1,0 +1,1 @@
+Ledion Imeri, Software Developer and Full-Stack Developer. Beside the name, one app feature is separated into its interface, logic and data layers.
