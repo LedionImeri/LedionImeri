@@ -6,6 +6,9 @@ const FIX = `${GH}/LemboFix-Modern-Service-Management-Platform`;
 const FLOW = `${GH}/LemboFlow-Modern-Business-Management-Invoicing-Platform-`;
 const PUNA = `${GH}/PunaKosova-Modern-Job-Search-Recruitment-Platform-`;
 const KOSOVA = `${GH}/visitkosova`;
+const KERKO = `${GH}/Kerkopun`;
+const TECH = `${GH}/LemboTech`;
+const PASTRIMI = `${GH}/pastrimikaquve`;
 const GAME = `${GH}/humantouchgame`;
 
 /**
@@ -13,6 +16,324 @@ const GAME = `${GH}/humantouchgame`;
  * Code excerpts are copied from the linked repositories and trimmed for length.
  */
 export const projects: Project[] = [
+  {
+    slug: "kerkopun",
+    name: "KerkoPun",
+    kind: "Recruitment platform",
+    year: "2026",
+    context: "Live product",
+    tagline: "Every job is reviewed before anyone sees it.",
+    summary:
+      "A job search and recruitment platform for Kosovo. Candidates search, apply with one CV and follow every step of an application. Companies publish openings and pick who to interview.",
+    features: [
+      "Job search and filters by city, category, salary and way of working",
+      "Candidate and employer accounts, with every application tracked from sent to interview",
+      "Company profiles and job publishing, with listings that expire on their own",
+      "KerkoBot, an AI career assistant told to recommend only jobs listed on the site",
+      "Albanian and English on the same addresses",
+      "A PDF CV drawn from the candidate’s profile",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Drizzle ORM", "Auth.js", "Groq API", "Vercel"],
+    links: { live: "https://www.kerkopun.com/", repo: KERKO },
+    cover: { src: "/projects/kerkopun-home.webp", alt: "KerkoPun homepage in English, with job search and a tile map of Kosovo’s cities", width: 1800, height: 1125 },
+    layout: "wide",
+    underside: {
+      caption: "People type “puneneprizren” in one go. The search splits it into known words and finds the jobs in Prizren.",
+      code: {
+        file: "src/lib/search.ts",
+        href: `${KERKO}/blob/main/src/lib/search.ts`,
+        language: "ts",
+        source: String.raw`/** Splits "puneneprizren" into known words. */
+const from = (start: number): string[] | null => {
+  if (start === word.length) return [];
+  if (dead.has(start)) return null;
+  for (const part of vocabulary) {
+    if (!word.startsWith(part, start)) continue;
+    const rest = from(start + part.length);
+    if (rest) {
+      return places.has(part) ? [places.get(part)!, ...rest] : rest;
+    }
+  }
+  dead.add(start);
+  return null;
+};`,
+      },
+      tables: [
+        { name: "jobs", columns: ["company_id", "location_id", "title", "salary_min", "status", "expires_at"] },
+        { name: "applications", columns: ["job_id", "user_id", "cv_file_id", "status"] },
+      ],
+    },
+    study: {
+      problem:
+        "A job board is only useful if its listings can be trusted. Old openings, fake ones and applications that disappear without an answer are what people give up on, so KerkoPun treats each of them as something the software has to prevent.",
+      decisions: [
+        {
+          title: "Nothing is public until it is approved",
+          body: "A listing moves from draft to review to approved, and its clock starts only on approval. Editing a live listing sends it back to review and keeps the days it had left. Every public query checks the expiry date, so an expired job disappears at once.",
+        },
+        {
+          title: "Read a search the way it was meant",
+          body: "“pune ne Peje” and “punë në Pejë” give the same results, and city names work in their usual Albanian forms. Words like “vende pune” mean every job, so they are not searched for as text.",
+        },
+        {
+          title: "Apply once, even with two tabs open",
+          body: "The application locks the listing while it is saved, and a unique index on job and candidate stops a second one from being created.",
+          code: {
+            file: "src/server/services/applications.ts",
+            href: `${KERKO}/blob/main/src/server/services/applications.ts`,
+            language: "ts",
+            source: String.raw`// The lock keeps the listing from closing between this check and the insert.
+const [row] = await tx
+  .select({ job: jobs, company: companies })
+  .from(jobs)
+  .innerJoin(companies, eq(companies.id, jobs.companyId))
+  .where(eq(jobs.id, jobId))
+  .for("share", { of: jobs });
+if (!row || !isPublic(row.job, row.company)) {
+  throw new AppError("Shpallja nuk pranon më aplikime.");
+}`,
+          },
+        },
+        {
+          title: "Give the assistant less",
+          body: "KerkoBot gets the active jobs and a short profile. The code leaves out the candidate’s name, email, phone number and files, because the assistant doesn’t need them to help.",
+        },
+      ],
+      gallery: [
+        { src: "/projects/kerkopun-jobs.webp", alt: "Job search page with filters for category, employment type and way of working", caption: "Job search with filters", width: 1800, height: 1125 },
+        { src: "/projects/kerkopun-job.webp", alt: "Job page with description, salary and expiry date", caption: "A job listing, with its salary and expiry date", width: 1800, height: 1125 },
+        { src: "/projects/kerkopun-employers.webp", alt: "Page for employers with the headline Fill your opening with the right person", caption: "The page for employers", width: 1800, height: 1125 },
+        { src: "/projects/kerkopun-albanian.webp", alt: "KerkoPun homepage in Albanian", caption: "The same homepage in Albanian, the default language", width: 1800, height: 1125 },
+      ],
+    },
+  },
+  {
+    slug: "volana",
+    name: "Volana Ink Spot",
+    kind: "Tattoo studio website",
+    year: "2026",
+    context: "Live for a real studio",
+    tagline: "A dark, quiet stage for the studio’s own work.",
+    summary:
+      "A one-page site for a tattoo studio in Fushë Kosovë and Gostivar. Volana is the moon, so a crescent runs through the whole design, from the logo to the two locations.",
+    features: [
+      "Gallery of the studio’s real tattoos, with a full-screen viewer",
+      "Two locations in two countries, each with its own booking link",
+      "Booking form that writes the WhatsApp message for you",
+      "Studio identity in heavy capitals, italic serif and bone on black",
+    ],
+    stack: ["React", "Vite", "Tailwind CSS", "Vercel"],
+    links: { live: "https://www.volanainkspot.site/" },
+    cover: { src: "/projects/volana-home.webp", alt: "Volana Ink Spot homepage with the headline Ink that tells your story", width: 1800, height: 1125 },
+    layout: "left",
+    study: {
+      problem:
+        "People choose a tattoo studio by looking at its tattoos. The site had to show that work early, say where the studio is, and make the first message easy to send.",
+      decisions: [
+        {
+          title: "Let the photos lead",
+          body: "The palette stays near black and bone, so the only strong colour on the page comes from the tattoos themselves.",
+        },
+        {
+          title: "Book in a chat people already use",
+          body: "The form asks for a name, a phone number, a city, an idea and an optional date. Then it opens WhatsApp with the message already written. The visitor reads it and presses send.",
+        },
+      ],
+      gallery: [
+        { src: "/projects/volana-gallery.webp", alt: "Gallery section with photos of tattoos", caption: "The gallery", width: 1800, height: 1125 },
+        { src: "/projects/volana-about.webp", alt: "About section with the headline More than ink. It’s personal.", caption: "About the studio", width: 1800, height: 1125 },
+        { src: "/projects/volana-locations.webp", alt: "Two location cards, Fushë Kosovë and Gostivar", caption: "Two cities, one moon", width: 1800, height: 1125 },
+        { src: "/projects/volana-booking.webp", alt: "Booking form next to a WhatsApp button", caption: "Booking a session", width: 1800, height: 1125 },
+      ],
+    },
+  },
+  {
+    slug: "wearelembo",
+    name: "WeAreLembo",
+    kind: "Digital agency",
+    year: "2026",
+    context: "My own brand, live",
+    tagline: "The front door of my own digital agency.",
+    summary:
+      "The agency I build modern websites and digital experiences under. The name comes from the lembus, the swift ship of the ancient Illyrians, and the drawing in the hero follows it.",
+    features: [
+      "Four services: websites, online stores, custom web applications and UI/UX design",
+      "Its own identity: serif headlines, oxblood and brass on near-black",
+      "Enquiry form that prepares the email for you, in your own email app",
+      "Every project labelled honestly as personal, concept or university work",
+      "Services, selected work, process and contact on a single page",
+    ],
+    stack: ["React", "Tailwind CSS", "Lucide", "Vercel"],
+    links: { live: "https://www.wearelembo.online/" },
+    cover: { src: "/projects/wearelembo-cover.webp", alt: "WeAreLembo homepage with the headline We build. You grow.", width: 1800, height: 1125 },
+    layout: "wide",
+    study: {
+      problem:
+        "A studio site has to show how the studio works before anyone reads a word. This one also had to be honest that the work it shows is personal and concept work, not client projects.",
+      decisions: [
+        {
+          title: "Give it a voice of its own",
+          body: "High-contrast serif type, a deep red and a muted brass make it feel closer to a printed page than to a software product.",
+        },
+        {
+          title: "Label the work",
+          body: "Each project says what it is: personal, concept, university or portfolio demo. The illustrations are marked as mockups.",
+        },
+      ],
+      gallery: [
+        { src: "/projects/wearelembo-services.webp", alt: "Services section on a deep red background", caption: "Services", width: 1800, height: 1125 },
+        { src: "/projects/wearelembo-process.webp", alt: "Process section with four steps", caption: "Process", width: 1800, height: 1125 },
+      ],
+    },
+  },
+  {
+    slug: "pastrimi",
+    name: "Pastrimi i Kauçave",
+    kind: "Cleaning service website",
+    year: "2027",
+    context: "Live for a real business",
+    tagline: "Before and after, one drag apart.",
+    summary:
+      "The website of Pastrim i Kauçave Ermali, a sofa and upholstery cleaning service that works across Kosovo. It presents the services, shows the results on real furniture and makes it easy to get in touch. The site is in Albanian.",
+    features: [
+      "Before and after slider on the business’s own jobs, for mouse, touch and keyboard",
+      "Four services: sofas, armchairs, upholstered seats and furniture textiles",
+      "Booking by WhatsApp with the message already written, or by phone and Viber",
+      "Map of Kosovo for a service that comes to the customer",
+      "A “send a photo” link for anyone unsure if their furniture can be cleaned",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Lucide", "Vercel"],
+    links: { live: "https://www.pastrimikauqave.com/", repo: PASTRIMI },
+    cover: { src: "/projects/pastrimi-home.webp", alt: "Pastrim i Kauçave Ermali homepage, with a slider that compares a brown sofa before and after cleaning", width: 1800, height: 1125 },
+    layout: "right",
+    underside: {
+      caption: "Dragging the line writes its position straight to the page, so React has nothing to render while it moves.",
+      code: {
+        file: "src/components/Compare.tsx",
+        href: `${PASTRIMI}/blob/main/src/components/Compare.tsx`,
+        language: "ts",
+        // A plain template, because the excerpt contains one of its own.
+        source: `const clamp = (value: number) => Math.min(100, Math.max(0, value));
+
+function moveTo(next: number) {
+  const value = clamp(next);
+  root.current?.setAttribute("data-touched", "");
+  root.current?.style.setProperty("--pos", \`\${value}%\`);
+  handle.current?.setAttribute("aria-valuenow", String(Math.round(value)));
+}
+
+function moveToPointer(event: PointerEvent) {
+  const box = root.current?.getBoundingClientRect();
+  if (box) moveTo(((event.clientX - box.left) / box.width) * 100);
+}`,
+      },
+      tables: [
+        { name: "Work", columns: ["id", "title", "before", "after"] },
+        { name: "City", columns: ["name", "x", "y", "label"] },
+      ],
+    },
+    study: {
+      problem:
+        "Anyone can write that they clean well. What convinces a customer is the same sofa before and after, so the site had to put that comparison first and keep the way to an appointment short.",
+      decisions: [
+        {
+          title: "Show the result before describing it",
+          body: "The first thing on the page is a real sofa with a line down the middle. Further down, six pieces of furniture can be compared the same way, and every photo comes from the business’s own work.",
+        },
+        {
+          title: "A slider anyone can use",
+          body: "The line follows the mouse and the finger, and it also moves with the arrow keys. On a phone, scrolling down the page doesn’t drag it by accident.",
+        },
+        {
+          title: "No form to fill in",
+          body: "Customers of a local service already call and write on WhatsApp. The buttons open a chat with the first message written, a phone call or Viber, and nobody has to register.",
+        },
+        {
+          title: "Claim only what is confirmed",
+          body: "The data given to search engines has the name, phone number, services and area. It leaves out prices, ratings and opening hours, because the business hadn’t confirmed any.",
+        },
+      ],
+      gallery: [
+        { src: "/projects/pastrimi-gallery.webp", alt: "Gallery with a large before and after comparison of an armchair and six thumbnails", caption: "Six jobs to compare", width: 1800, height: 1125 },
+        { src: "/projects/pastrimi-services.webp", alt: "Services section with photos of a sofa and an armchair", caption: "The services", width: 1800, height: 1125 },
+        { src: "/projects/pastrimi-why.webp", alt: "Section with reasons to choose the business, next to a photo of cleaning in progress", caption: "Why choose them, with a photo of the work", width: 1800, height: 1125 },
+        { src: "/projects/pastrimi-map.webp", alt: "Map of Kosovo with a dashed border and eight cities", caption: "The coverage map, with a border stitched like a seam", width: 1800, height: 1125 },
+      ],
+    },
+  },
+  {
+    slug: "lembotech",
+    name: "LemboTech",
+    kind: "Demo online store",
+    year: "2026",
+    context: "University project",
+    notice: "This is a demonstration project. Prices, stock and orders are simulated, and no real payments are processed.",
+    tagline: "A full electronics store where nothing is really for sale.",
+    summary:
+      "One hundred products in ten categories, with a cart, a checkout and an admin dashboard behind them. The interface is in Albanian.",
+    features: [
+      "Search, sorting and filters by category, brand, price and availability",
+      "Product pages with photos, specifications and reviews",
+      "A cart that works before you sign in and moves into your account when you do",
+      "Simulated checkout, with order status to follow in your account",
+      "Admin dashboard for products, orders and customers",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "Auth.js", "Vercel"],
+    links: { live: "https://lembotech-sandy.vercel.app/", repo: TECH },
+    cover: { src: "/projects/lembotech-products.webp", alt: "LemboTech product list with categories, filters and a banner saying the store is a demonstration", width: 1800, height: 1125 },
+    layout: "left",
+    underside: {
+      caption: "Stock and prices are checked again inside the order’s own transaction. If the total changed, nothing is ordered.",
+      code: {
+        file: "src/server/orders/place-order.ts",
+        href: `${TECH}/blob/main/src/server/orders/place-order.ts`,
+        language: "ts",
+        source: String.raw`const products = await lockProducts(tx, items.map(({ productId }) => productId));
+const lines = items.map(({ productId, quantity }) => {
+  const product = products.get(productId);
+  return {
+    productId,
+    quantity,
+    price: product?.price.toFixed(2) ?? "0",
+    limit: product?.isActive ? quantityLimit(product.stock) : 0,
+  };
+});
+if (lines.some(({ quantity, limit }) => quantity > limit)) {
+  return { status: "unavailable" };
+}
+const { subtotal, delivery, total } = cartTotals(lines);
+if (total !== expectedTotal) return { status: "changed" };`,
+      },
+      tables: [
+        { name: "products", columns: ["id", "slug UNIQUE", "price", "stock", "soldCount", "isActive"] },
+        { name: "orders", columns: ["orderNumber UNIQUE", "userId", "idempotencyKey", "status", "total"] },
+      ],
+    },
+    study: {
+      problem:
+        "LemboTech was built for a university seminar on e-business. The money is simulated, but the situations are real: two people want the last item, a price changes during checkout, or someone presses the button twice.",
+      decisions: [
+        {
+          title: "Say that it’s a demo, everywhere",
+          body: "A banner sits on top of the store, prices and stock are labelled as demo values, and the newsletter form says that it saves nothing. Nobody should mistake it for a shop that will send them a laptop.",
+        },
+        {
+          title: "One checkout, one order",
+          body: "Each checkout carries its own key, and the database allows that key once per customer. If the first answer gets lost and the form is sent again, the customer sees the order that already exists.",
+        },
+        {
+          title: "Lock products in the same order",
+          body: "An order locks its products sorted by id. Two orders that share products then wait for each other in turn, and never in a circle.",
+        },
+      ],
+      gallery: [
+        { src: "/projects/lembotech-home.webp", alt: "LemboTech homepage with the headline Teknologjia, më afër teje", caption: "The homepage", width: 1800, height: 1125 },
+        { src: "/projects/lembotech-search.webp", alt: "Search results for Logitech", caption: "Search results for “logitech”", width: 1800, height: 1125 },
+        { src: "/projects/lembotech-product.webp", alt: "Product page with a demo price and a quantity selector", caption: "A product page, with its demo price", width: 1800, height: 1125 },
+        { src: "/projects/lembotech-cart.webp", alt: "Shopping cart with two products and a summary", caption: "The cart", width: 1800, height: 1125 },
+      ],
+    },
+  },
   {
     slug: "visitkosova",
     name: "VisitKosova",
@@ -414,43 +735,6 @@ public static SaveData ToSave()
     },
   },
   {
-    slug: "wearelembo",
-    name: "WeAreLembo",
-    kind: "Studio website",
-    year: "2026",
-    context: "My studio, live",
-    tagline: "The front door of my own web studio.",
-    summary:
-      "A site for the studio I build websites under. The name comes from the lembus, the swift ship of the ancient Illyrians, and the drawing in the hero follows it.",
-    features: [
-      "Its own identity: serif headlines, oxblood and brass on near-black",
-      "Services, selected work, process and contact on a single page",
-      "Every project labelled honestly as personal, concept or university work",
-    ],
-    stack: ["React", "Tailwind CSS", "Lucide", "Vercel"],
-    links: { live: "https://wearelembo-kappa.vercel.app/" },
-    cover: { src: "/projects/wearelembo-home.webp", alt: "WeAreLembo homepage with the headline We build. You grow.", width: 1800, height: 1125 },
-    layout: "right",
-    study: {
-      problem:
-        "A studio site has to show how the studio works before anyone reads a word. This one also had to be honest that the work it shows is personal and concept work, not client projects.",
-      decisions: [
-        {
-          title: "Give it a voice of its own",
-          body: "High-contrast serif type, a deep red and a muted brass make it feel closer to a printed page than to a software product.",
-        },
-        {
-          title: "Label the work",
-          body: "Each project says what it is: personal, concept, university or portfolio demo. The illustrations are marked as mockups.",
-        },
-      ],
-      gallery: [
-        { src: "/projects/wearelembo-services.webp", alt: "Services section on a deep red background", caption: "Services", width: 1800, height: 1125 },
-        { src: "/projects/wearelembo-process.webp", alt: "Process section with four steps", caption: "Process", width: 1800, height: 1125 },
-      ],
-    },
-  },
-  {
     slug: "lemboflow",
     name: "LemboFlow",
     kind: "Invoicing",
@@ -515,7 +799,7 @@ public static SaveData ToSave()
 ];
 
 /** Projects shown large on the homepage. The rest of `projects` appear in the index below them. */
-export const featuredSlugs = ["visitkosova", "lemboevents", "lembofix", "punakosova", "dissonance", "wearelembo"];
+export const featuredSlugs = ["kerkopun", "volana", "wearelembo", "pastrimi", "lembotech", "visitkosova", "lemboevents", "lembofix", "punakosova", "dissonance"];
 
 /** Compact list under the featured projects. */
 export const moreProjects: SmallProject[] = [

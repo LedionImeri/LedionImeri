@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { LookUnderneath } from "@/components/work/LookUnderneath";
 import { TitleCard } from "@/components/work/TitleCard";
 import { Code } from "@/components/ui/Code";
@@ -13,15 +14,31 @@ function fitCode(source: string, frameHeight: number) {
   return Math.min(1.7, 72 / (longest * 0.6), (frameHeight - 13) / (lines.length * 1.6)).toFixed(2);
 }
 
-export function ProjectVisual({ project, sizes, eager = false }: { project: Project; sizes: string; eager?: boolean }) {
+interface Props {
+  project: Project;
+  sizes: string;
+  eager?: boolean;
+  /** Opens the case study from the picture, for projects with nothing to look at underneath. */
+  linked?: boolean;
+}
+
+export function ProjectVisual({ project, sizes, eager = false, linked = false }: Props) {
   const { cover, underside } = project;
   const surface = cover ? (
-    <Image src={cover.src} alt={cover.alt} fill sizes={sizes} quality={85} preload={eager} className="object-cover object-top" />
+    <Image src={cover.src} alt={cover.alt} fill sizes={sizes} quality={85} preload={eager} className="object-cover object-top transition-transform duration-700 ease-glide group-hover/visual:scale-[1.02]" />
   ) : (
     <TitleCard />
   );
 
-  if (!underside) return surface;
+  if (!underside) {
+    return linked ? (
+      <Link href={`/work/${project.slug}`} aria-label={`${project.name} case study`} className="absolute inset-0">
+        {surface}
+      </Link>
+    ) : (
+      surface
+    );
+  }
 
   return (
     <LookUnderneath

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { VideoEmbed } from "@/components/work/VideoEmbed";
 import { ProjectLinks } from "@/components/work/ProjectLinks";
+import { ProjectNotice } from "@/components/work/ProjectNotice";
 import { ProjectVisual } from "@/components/work/ProjectVisual";
 import { Code } from "@/components/ui/Code";
 import { ExternalLink } from "@/components/ui/ExternalLink";
@@ -67,7 +68,8 @@ export default async function CaseStudy({ params }: Props) {
               <br />
               {project.context}
             </p>
-            <ProjectLinks links={project.links} className="mt-3" />
+            <ProjectLinks links={project.links} name={project.name} buttons className="mt-5" />
+            {project.notice ? <ProjectNotice className="mt-5">{project.notice}</ProjectNotice> : null}
           </div>
         </div>
       </header>

@@ -42,7 +42,7 @@ Photos from a phone carry location data and may be stored sideways. Export a rot
 
 ### Add a project
 
-Add an entry to `projects` in `src/data/projects.ts`. Its page at `/work/<slug>`, sitemap entry and terminal command follow from it. Add the slug to `featuredSlugs` to show it large on the homepage. `underside` holds the code and tables behind the "Look underneath" button and is optional.
+Add an entry to `projects` in `src/data/projects.ts`. Its page at `/work/<slug>`, sitemap entry and terminal command follow from it. Add the slug to `featuredSlugs` to show it large on the homepage. `underside` holds the code and tables behind the "Look underneath" button and is optional. `notice` shows a short message with the project, for example that it is a demonstration.
 
 ### Add a video
 

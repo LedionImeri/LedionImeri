@@ -50,6 +50,8 @@ export interface Project {
   year: string;
   /** Plain description of what this is and who did it, e.g. "Diploma project". */
   context: string;
+  /** Something a visitor must know before opening the project, e.g. that it is a demonstration. */
+  notice?: string;
   tagline: string;
   summary: string;
   features: string[];
